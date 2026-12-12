@@ -1,0 +1,951 @@
+{
+  "entities": {
+    "Photo": {
+      "title": "Photo",
+      "description": "A yearbook photo or placeholder frame in the 12D album",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "w": {
+          "type": "number"
+        },
+        "h": {
+          "type": "number"
+        },
+        "cap": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "album": {
+          "type": "string",
+          "enum": ["Kỷ yếu", "Đồng phục", "Đời thường", "20/10", "19/11"]
+        },
+        "loc": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "ts": {
+          "type": "number"
+        },
+        "tags": {
+          "type": "array"
+        },
+        "lovesCount": {
+          "type": "number"
+        },
+        "seed": {
+          "type": "boolean"
+        },
+        "seedScene": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "seedNum": {
+          "type": "number"
+        },
+        "isHidden": {
+          "type": "boolean"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "w",
+        "h",
+        "cap",
+        "album",
+        "loc",
+        "ts",
+        "tags",
+        "lovesCount",
+        "seed",
+        "seedScene",
+        "seedNum",
+        "isHidden",
+        "isPublic",
+        "authorUid",
+        "authorName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PhotoLike": {
+      "title": "PhotoLike",
+      "description": "A user heart/like on a specific photo",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "photoId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "userAvatar": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "photoId", "createdAt"]
+    },
+    "MemberProfile": {
+      "title": "MemberProfile",
+      "description": "Editable profile card for class 12D members and lead slot (m0..m36)",
+      "type": "object",
+      "properties": {
+        "memberIndex": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "nick": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "roleColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "quote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "st": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "memberIndex",
+        "name",
+        "nick",
+        "role",
+        "quote",
+        "avatarUrl",
+        "isPublic",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GuestbookNote": {
+      "title": "GuestbookNote",
+      "description": "A sticky note pinned to the 12D guestbook wall",
+      "type": "object",
+      "properties": {
+        "who": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "msg": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "lovesCount": {
+          "type": "number"
+        },
+        "ts": {
+          "type": "number"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "who",
+        "msg",
+        "color",
+        "lovesCount",
+        "ts",
+        "isPublic",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NoteLike": {
+      "title": "NoteLike",
+      "description": "A user heart/like on a guestbook note",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "noteId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "noteId", "createdAt"]
+    },
+    "TimeCapsuleLetter": {
+      "title": "TimeCapsuleLetter",
+      "description": "A time-locked letter sent to the future",
+      "type": "object",
+      "properties": {
+        "who": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "msg": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "openAt": {
+          "type": "number"
+        },
+        "opened": {
+          "type": "boolean"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "who",
+        "msg",
+        "openAt",
+        "opened",
+        "isPublic",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Administrator registry for yearbook moderation",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "UserLikes": {
+      "title": "UserLikes",
+      "description": "Bounded per-user index of liked photo and note IDs",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "photoIds": {
+          "type": "array"
+        },
+        "noteIds": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "photoIds", "noteIds", "updatedAt"]
+    },
+    "TimelineEntry": {
+      "title": "TimelineEntry",
+      "description": "A milestone item on the 12D youth journey timeline (from 05.09.2026 onward)",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "sortTs": {
+          "type": "number"
+        },
+        "year": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 4
+        },
+        "season": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "desc": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "variant": {
+          "type": "string",
+          "enum": ["", "hot", "future"]
+        },
+        "seed": {
+          "type": "boolean"
+        },
+        "isHidden": {
+          "type": "boolean"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "sortTs",
+        "year",
+        "season",
+        "title",
+        "desc",
+        "variant",
+        "seed",
+        "isHidden",
+        "isPublic",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Account display name chosen by each signed-in user",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "ClassShowcasePhoto": {
+      "title": "ClassShowcasePhoto",
+      "description": "Admin-curated landscape class photos displayed on the showcase page right after the opening hero",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "w": {
+          "type": "number"
+        },
+        "h": {
+          "type": "number"
+        },
+        "cap": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "ts": {
+          "type": "number"
+        },
+        "seed": {
+          "type": "boolean"
+        },
+        "isHidden": {
+          "type": "boolean"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "w",
+        "h",
+        "cap",
+        "ts",
+        "isPublic",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MemberLayout": {
+      "title": "MemberLayout",
+      "description": "Admin-managed display ordering of the 37 member card slots (m0..m36)",
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "array"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["order", "isPublic", "updatedBy", "updatedAt"]
+    },
+    "PhotoComment": {
+      "title": "PhotoComment",
+      "description": "User comment on a classmate-uploaded album photo",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "photoId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "photoId",
+        "text",
+        "isPublic",
+        "authorUid",
+        "authorName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MemberPersonalPhoto": {
+      "title": "MemberPersonalPhoto",
+      "description": "Personal gallery photo inside an individual member card profile (m0..m36)",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "memberId": {
+          "type": "string",
+          "pattern": "^m([0-9]|[12][0-9]|3[0-6])$"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "w": {
+          "type": "number"
+        },
+        "h": {
+          "type": "number"
+        },
+        "cap": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "ts": {
+          "type": "number"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "memberId",
+        "url",
+        "w",
+        "h",
+        "cap",
+        "ts",
+        "isPublic",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HeroPhoto": {
+      "title": "HeroPhoto",
+      "description": "Admin-selected crisp cover photos for Page 1 hero slideshow",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "w": {
+          "type": "number"
+        },
+        "h": {
+          "type": "number"
+        },
+        "order": {
+          "type": "number"
+        },
+        "ts": {
+          "type": "number"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "w",
+        "h",
+        "order",
+        "ts",
+        "isPublic",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteMusicSetting": {
+      "title": "SiteMusicSetting",
+      "description": "Admin-managed YouTube background music settings for the site",
+      "type": "object",
+      "properties": {
+        "youtubeUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "videoId": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^([a-zA-Z0-9_\\-]{11}|)$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "youtubeUrl",
+        "videoId",
+        "title",
+        "enabled",
+        "isPublic",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Persistent image metadata and inline payload or chunk manifest",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["photo", "avatar", "user_avatar", "hero", "member_gallery"]
+        },
+        "mimeType": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "w": {
+          "type": "number"
+        },
+        "h": {
+          "type": "number"
+        },
+        "chunkCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "inlineData": {
+          "type": "string",
+          "maxLength": 680000
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "mimeType",
+        "w",
+        "h",
+        "chunkCount",
+        "inlineData",
+        "isPublic",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediaAssetChunk": {
+      "title": "MediaAssetChunk",
+      "description": "Chunk segment for large high-resolution MediaAsset payloads",
+      "type": "object",
+      "properties": {
+        "assetId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chunkIndex": {
+          "type": "string",
+          "pattern": "^([0-9]|1[0-9]|2[0-3])$"
+        },
+        "data": {
+          "type": "string",
+          "maxLength": 550000
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "assetId",
+        "chunkIndex",
+        "data",
+        "isPublic",
+        "authorUid",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/photos/{photoId}": {
+      "schema": { "$ref": "#/entities/Photo" },
+      "description": "Shared yearbook album photos and editable seed placeholders"
+    },
+    "/photos/{photoId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/PhotoLike" },
+      "description": "Per-user heart records synchronized atomically with Photo.lovesCount"
+    },
+    "/photos/{photoId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PhotoComment" },
+      "description": "Comments posted by signed-in users on uploaded album photos"
+    },
+    "/members/{memberId}": {
+      "schema": { "$ref": "#/entities/MemberProfile" },
+      "description": "Shared editable member profiles (m0..m36)"
+    },
+    "/members/{memberId}/photos/{photoId}": {
+      "schema": { "$ref": "#/entities/MemberPersonalPhoto" },
+      "description": "Personal multi-photo profile gallery owned by each member card holder"
+    },
+    "/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/GuestbookNote" },
+      "description": "Public guestbook notes pinned by classmates and teachers"
+    },
+    "/notes/{noteId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/NoteLike" },
+      "description": "Per-user heart records synchronized atomically with GuestbookNote.lovesCount"
+    },
+    "/letters/{letterId}": {
+      "schema": { "$ref": "#/entities/TimeCapsuleLetter" },
+      "description": "Time-capsule letters locked until openAt"
+    },
+    "/userLikes/{userId}": {
+      "schema": { "$ref": "#/entities/UserLikes" },
+      "description": "Private per-user lookup of liked photo and note IDs"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin UIDs for yearbook moderation"
+    },
+    "/timeline/{entryId}": {
+      "schema": { "$ref": "#/entities/TimelineEntry" },
+      "description": "Admin-managed timeline milestones for section 03 · CHUYẾN TÀU THANH XUÂN"
+    },
+    "/userProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user custom display name chosen after Gmail sign-in"
+    },
+    "/classShowcase/{photoId}": {
+      "schema": { "$ref": "#/entities/ClassShowcasePhoto" },
+      "description": "Landscape class group photos added by admin for the showcase section after hero"
+    },
+    "/memberLayout/{layoutId}": {
+      "schema": { "$ref": "#/entities/MemberLayout" },
+      "description": "Admin-managed display ordering for member cards in section 02 · Gương mặt"
+    },
+    "/heroPhotos/{photoId}": {
+      "schema": { "$ref": "#/entities/HeroPhoto" },
+      "description": "Admin-managed high-resolution cover photos for Page 1 hero section"
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteMusicSetting" },
+      "description": "Global site settings including admin-configured YouTube background music"
+    },
+    "/mediaAssets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Persistent image asset manifests and inline payloads"
+    },
+    "/mediaAssets/{assetId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/MediaAssetChunk" },
+      "description": "High-resolution image chunk segments under MediaAsset"
+    }
+  }
+}

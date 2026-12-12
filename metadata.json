@@ -1,0 +1,6 @@
+{
+  "name": "12D · Kỷ yếu — Cả thanh xuân, đóng khung",
+  "description": "Ngôi nhà kỷ yếu công khai của tập thể 12D (2026–2027): album cuộn phim, bản đồ sân trường, 36 gương mặt, lưu bút và hộp thư thời gian.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
